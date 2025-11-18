@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import EmployeeForm from './components/EmployeeForm';
 import EmployeeTable from './components/EmployeeTable';
 
+// cho ra interfaces để tái sử dụng trong toàn bộ project
 interface Employee {
   id: string;
   name: string;
@@ -12,6 +13,9 @@ interface Employee {
 }
 
 function App() {
+
+  // use zustand to manage state
+  // ko sử lý bằng state mà sử lý bẳng store zustand
   const [employees, setEmployees] = useState<Employee[]>([]);
 
   const [showForm, setShowForm] = useState(false);
@@ -75,7 +79,12 @@ function App() {
       }
     });
   }, [employees, sortField, sortDirection]);
+// move toàn bộ code ra pages
+// quản lý page bằng react-router-dom
+// quản lý form bằng react-hook-form
+// quản lý validation bằng zod
 
+// quản lý store bằng zustand
   return (
     <div className="min-h-screen bg-gray-100 py-8 px-4">
       <div className="max-w-7xl mx-auto">
